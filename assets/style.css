@@ -17,3 +17,4 @@ footer{background:var(--green2);color:#dff5e6;padding:36px 20px}footer a{color:#
 .float{position:fixed;right:18px;bottom:18px;background:#25d366;color:#fff!important;padding:14px 20px;border-radius:999px;font-weight:800;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:20}
 details{background:#fff;border-radius:14px;padding:18px 22px;margin:12px 0}summary{font-weight:800;cursor:pointer;color:var(--green2)}
 .gal img{width:100%;height:260px;object-fit:cover;border-radius:16px}figure{margin:0}figcaption{color:var(--mut);font-size:14px;padding:8px 2px}
+.credit{display:block;font-size:11px;color:#8a9a8f;margin-top:2px}.credit a{color:#8a9a8f}
