@@ -1,39 +1,50 @@
 # Website Moegi Trip — moegitrip.web.id
 
-Situs statis (HTML/CSS, tanpa build) siap deploy ke Cloudflare Pages.
-Domain moegitrip.web.id sudah aktif di IDwebhost (invoice 2311815, Rp3.330, perpanjangan Rp54.900/tahun).
+Situs statis (HTML/CSS/JS, tanpa build) di Cloudflare Pages, dari repo
+GitHub `fredywansyah/moegi-trip` (branch main, output root `/`).
+Domain moegitrip.web.id aktif di IDwebhost, nameserver Cloudflare
+(mira.ns.cloudflare.com, stan.ns.cloudflare.com). Search Console sudah
+terverifikasi; sitemap https://moegitrip.web.id/sitemap.xml sudah diterima.
 
-## Halaman
-- `/` Beranda — hero hijau, layanan & tarif, rute terlaris Kuningan–Majalengka
-- `/layanan/` Layanan & tarif lengkap
-- `/rute/` Rute & destinasi
-- `/galeri/` Galeri
-- `/cara-booking/` Cara booking
-- `/faq/` FAQ
-- `/kontak/` Kontak
-- `sitemap.xml`, `robots.txt` (Sitemap alamat penuh), `404.html`
+## Redesain 15 Desember 2026
+Sesuai prompt Fredy: travel agency modern hijau + putih, mobile-first,
+card paket, CTA WhatsApp (format pesan konsultasi/booking) di semua
+halaman, animasi ringan, gambar WebP + fallback JPG.
 
-SEO: title/meta description per halaman, canonical moegitrip.web.id, Open Graph,
-JSON-LD TravelAgency, kata kunci private trip Kuningan, sewa mobil plus driver
-Cirebon, antar jemput Gunung Ciremai, wisata keluarga Cirebon Kuningan Majalengka.
-Isi hanya dari data tarif tercatat; tidak ada testimoni karangan.
+Halaman:
+- `/` Beranda — hero, keunggulan, layanan unggulan, paket & tarif,
+  destinasi favorit per kota, 3 contoh itinerary, mengapa memilih,
+  testimoni (placeholder), galeri, FAQ, CTA penutup
+- `/layanan/` Layanan & tarif detail per paket + rental mobil wisata
+- `/destinasi/` Destinasi Cirebon, Kuningan, Majalengka (BARU)
+- `/rute/` Rute & contoh itinerary
+- `/galeri/` Galeri dengan filter kategori
+- `/cara-booking/` 7 tahap booking + kebijakan (placeholder)
+- `/faq/` 13 pertanyaan
+- `/kontak/` WA 0877-3000-0373, IG @tourandtravelguidecirebon,
+  TikTok @tourtravelguidewisata, formulir konsultasi ke WhatsApp
+- `/artikel/private-trip-kuningan-sehari-dari-cirebon/` (URL lama)
+- `/artikel/antar-jemput-gunung-ciremai-dari-cirebon/` (URL lama)
+- `sitemap.xml` (10 URL), `robots.txt`, `404.html`
 
-## Langkah deploy (butuh browser, akun Fredy)
-1. GitHub: buat repo baru `fredywansyah/moegi-trip`, unggah seluruh isi folder ini
-   (index.html, folder halaman, assets/, sitemap.xml, robots.txt, 404.html) ke branch main.
-2. Cloudflare Pages: Create project → Connect to Git → repo moegi-trip.
-   Build command: kosong. Build output directory: `/` (root).
-3. Cloudflare: Add site `moegitrip.web.id` (free plan), catat 2 nameserver yang diberikan.
-4. IDwebhost: ubah nameserver moegitrip.web.id ke nameserver Cloudflare tersebut.
-5. Cloudflare Pages project → Custom domains: tambah `moegitrip.web.id` dan `www.moegitrip.web.id`.
-   Tunggu status Active + HTTPS terbit.
-6. Verifikasi live: https://moegitrip.web.id/ dan tiap halaman, /sitemap.xml, /robots.txt.
-7. Google Search Console (fredywansyah@gmail.com): tambah properti Domain
-   `moegitrip.web.id`, verifikasi via DNS TXT di Cloudflare, lalu kirim sitemap
-   URL penuh: `https://moegitrip.web.id/sitemap.xml`
-   (properti Domain mewajibkan URL penuh, pelajaran dari Indonesia Terkini).
-8. Setelah live: ganti link bio Instagram @tourandtravelguidecirebon ke
-   moegitrip.web.id. Landing page lama tinyurl.com/moegitrip tetap hidup.
+Fakta resmi saja: private trip 12 jam Rp650.000 (BBM, driver, parkir),
+paket libur keluarga Rp750.000, wisata kuliner Cirebon Rp500.000,
+trip mancing Rp1.150.000, antar jemput Gunung Ciremai PP Rp600.000 /
+sekali antar Rp400.000. Foto destinasi dari media sosial dengan kredit
+kecil di bawah foto (daftar sumber: workspace/moegi-trip/foto-destinasi-sumber/).
+
+Placeholder menunggu data Fredy (cari "PLACEHOLDER ADMIN" di build_site.py):
+kapasitas penumpang, jenis kendaraan, kebijakan DP/pembatalan/perubahan
+jadwal/overtime, testimoni asli, foto kendaraan asli. TikTok sudah diisi
+@tourtravelguidewisata (konfirmasi Fredy 15 Des 2026).
 
 ## Regenerasi
-`python3 build_site.py` membangun ulang semua halaman dari template.
+`python3 build_site.py` membangun ulang semua halaman, CSS, JS, WebP,
+sitemap, dan robots dari template. Edit konten di build_site.py, jangan
+edit HTML hasil generate langsung.
+
+## Deploy revisi
+Unggah isi folder ini ke repo `fredywansyah/moegi-trip` branch main
+(termasuk build_site.py terbaru); Cloudflare Pages auto-deploy.
+Jangan ubah domain/nameserver. Setelah deploy, verifikasi live semua
+halaman + sitemap + robots di https://moegitrip.web.id/.
