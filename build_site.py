@@ -125,6 +125,13 @@ nav a[aria-current="page"]{background:var(--green);color:#fff}
  font-size:13px;font-weight:800}
 .price{font-size:30px;font-weight:900;color:var(--green);line-height:1.1}
 .price small{font-size:14px;font-weight:700;color:var(--mut)}
+.dest-visual{height:205px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+ text-align:center;padding:20px;color:#fff;
+ background:radial-gradient(circle at 85% 15%,rgba(155,216,79,.55),transparent 45%),
+ linear-gradient(135deg,var(--green-deep),var(--green) 65%,#128a57)}
+.dest-visual span{font-size:40px;line-height:1}
+.dest-visual strong{font-size:24px;line-height:1.25}
+.dest-visual small{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#cdeeda}
 .credit{display:block;font-size:11px;color:#93a89a;margin-top:3px;padding:0 4px}
 .credit a{color:#93a89a}
 figure{margin:0}
@@ -140,14 +147,20 @@ ul.tick li::before{content:"✓";position:absolute;left:0;color:var(--green);fon
 .note{font-size:14px;color:var(--mut)}
 
 /* Itinerary */
-.itin{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:0 4px 20px rgba(7,64,42,.06)}
-.timeline{list-style:none;padding:0;margin:18px 0 0;position:relative}
-.timeline::before{content:"";position:absolute;left:64px;top:6px;bottom:6px;width:2px;background:var(--line)}
-.timeline li{display:flex;gap:18px;padding:10px 0;position:relative}
-.timeline .t{flex:0 0 52px;font-weight:900;color:var(--green);text-align:right}
+.itin{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px 28px;box-shadow:0 4px 20px rgba(7,64,42,.06)}
+.itin h3{margin-bottom:6px}
+.itin .note{margin-bottom:4px;line-height:1.7}
+.timeline{list-style:none;padding:0;margin:20px 0 0;position:relative}
+.timeline::before{content:"";position:absolute;left:64px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.timeline li{display:flex;gap:18px;padding:12px 0;position:relative}
+.timeline .t{flex:0 0 52px;font-weight:900;color:var(--green);text-align:right;letter-spacing:.02em}
 .timeline .dot{flex:0 0 14px;width:14px;height:14px;border-radius:50%;background:var(--lime);
  border:3px solid var(--green);margin-top:5px;z-index:1}
-.timeline .what strong{display:block;color:var(--green-deep)}
+.timeline .what{line-height:1.7;color:var(--mut)}
+.timeline .what strong{display:block;color:var(--green-deep);margin-bottom:3px;line-height:1.4}
+.rute-copy p{line-height:1.85;margin-bottom:1.15em}
+.rute-copy h2{margin-top:0;margin-bottom:.55em}
+.rute-copy h2 + p{margin-top:0}
 
 /* Steps */
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;margin-top:34px;counter-reset:step}
@@ -262,6 +275,11 @@ PHOTOS = {
 # dikonfirmasi Fredy, contoh TIKTOK_HANDLE = "@namatiktok". Selama kosong,
 # situs menampilkan teks "TikTok: segera hadir" tanpa tautan karangan.
 TIKTOK_HANDLE = "@tourtravelguidewisata"
+
+# Google Maps Moegi Trip, diberikan Fredy 15 Des 2026. Wajib ada di template
+# ini supaya tidak hilang saat situs digenerate ulang (di versi live awalnya
+# ditambahkan lewat GitHub web editor).
+GMAPS_URL = "https://maps.app.goo.gl/5wANvDab5kFZAcCj7"
 
 
 def credit(img):
@@ -383,15 +401,45 @@ DESTINATIONS = {
          "Makan bersama keluarga dan mencoba lauk khas Cirebon.",
          "Jam makan siang atau malam."),
     ],
+    # Destinasi tambahan dari Fredy 15 Des 2026. Entri tanpa foto memakai
+    # img=None -> kartu pola visual hijau, bukan foto karangan/orang lain.
     "Kuningan": [
         ("destinasi-telaga-cicerem", "Telaga Biru Cicerem",
-         "Telaga berair jernih dengan suasana tenang di Kuningan, pemberhentian favorit keluarga untuk udara sejuk dan foto.",
-         "Berjalan santai, berfoto, menikmati udara pagi Kuningan.",
+         "Terkenal dengan ikan dan spot foto ayunan. Telaga Biru Cicerem adalah ikon wisata alam Kuningan, dengan air jernih dan suasana yang tenang.",
+         "Berjalan santai, melihat ikan, berfoto di spot ayunan, dan menikmati udara pagi Kuningan.",
          "Pagi hari sebagai pemberhentian pertama."),
+        (None, "Waduk Darma",
+         "Keindahan danau dengan banyak pilihan rekreasi wisata air, seperti banana boat, perahu, dan speedboat. Sangat pas dinikmati saat senja.",
+         "Menikmati pemandangan danau dan rekreasi wisata air bersama keluarga.",
+         "Sore hari menjelang senja."),
+        (None, "Sungai Cipaniis",
+         "Rekreasi alam sungai dengan mata air yang jernih. Suasana dan airnya begitu dingin, cocok untuk keluarga bermain air sungai.",
+         "Bermain air sungai dan menikmati kesejukan mata air bersama keluarga.",
+         "Menjelang siang."),
         ("destinasi-curug-putri", "Curug Putri Palutungan",
-         "Air terjun di kawasan Palutungan dengan udara sejuk, penutup rute Kuningan yang menyegarkan.",
-         "Menikmati suasana curug dan berfoto bersama rombongan.",
+         "Air terjun di kawasan kaki Gunung Ciremai. Berada di kawasan camping, di tengah hutan pinus yang sejuk.",
+         "Menikmati suasana curug dan hutan pinus, lalu berfoto bersama rombongan.",
          "Menjelang siang atau sore."),
+        (None, "Curug Sidomba",
+         "Wisata air terjun dan rekreasi keluarga di Kuningan, pilihan pemberhentian sejuk untuk rombongan keluarga.",
+         "Menikmati suasana air terjun dan rekreasi keluarga.",
+         "Menjelang siang."),
+        (None, "Woodland",
+         "Berada di sekitar hutan pinus, Woodland merupakan wahana bermain buat keluarga: kolam renang, outbound, dan wahana lainnya. Cocok untuk keluarga yang membawa anak-anak.",
+         "Anak-anak bermain wahana dan berenang, orang tua bersantai di kawasan hutan pinus.",
+         "Pagi sampai siang hari."),
+        (None, "Cibulan",
+         "Kolam ikan dewa Kuningan yang legendaris. Di kawasan ini terdapat tujuh sumur dan kolam renang.",
+         "Melihat ikan dewa, mengunjungi tujuh sumur, dan berenang bersama keluarga.",
+         "Pagi atau menjelang siang."),
+        (None, "Gedung Linggarjati",
+         "Bangunan bersejarah tempat berlangsungnya Perundingan Linggarjati, saksi penting sejarah Indonesia di Kuningan.",
+         "Wisata sejarah dan edukasi untuk keluarga dan rombongan.",
+         "Pagi atau siang hari."),
+        (None, "Arunika",
+         "Wisata taman tematik dengan spot foto dan pemandangan pegunungan, cocok untuk bersantai dan berfoto bersama keluarga.",
+         "Berfoto di taman tematik dan menikmati pemandangan pegunungan.",
+         "Sore hari saat cahaya lembut."),
         ("destinasi-gunung-ciremai", "Kaki Gunung Ciremai",
          "Kawasan kaki Gunung Ciremai yang sejuk, juga menjadi tujuan layanan antar jemput pendaki Moegi Trip dari Cirebon.",
          "Menikmati udara pegunungan; pendaki bisa memakai layanan antar jemput basecamp.",
@@ -410,6 +458,10 @@ DESTINATIONS = {
          "Danau tenang di Majalengka untuk berhenti santai di tengah rute jelajah Majalengka.",
          "Duduk santai menikmati pemandangan danau dan berfoto.",
          "Sore hari."),
+        (None, "Curug Ibun Pelangi",
+         "Air terjun yang berada di kaki Gunung Ciremai. Jadi pilihan spot foto yang estetik karena saat matahari muncul selalu ada pelangi di sekitar air terjun.",
+         "Menikmati suasana air terjun dan berfoto dengan latar pelangi.",
+         "Pagi hari saat matahari muncul."),
     ],
 }
 
@@ -464,7 +516,7 @@ FAQS = [
     ("Apakah bisa booking mendadak?",
      "Bisa ditanyakan langsung lewat WhatsApp 0877-3000-0373. Ketersediaan tanggal dan kendaraan dikonfirmasi admin, jadi semakin awal booking semakin aman."),
     ("Apakah harus membayar DP?",
-     "Ketentuan pembayaran dan DP dikonfirmasi admin saat booking, bersamaan dengan konfirmasi harga dan fasilitas. Tanyakan langsung lewat WhatsApp agar jelas sejak awal."),
+     "Ya. Pembayaran DP adalah sebesar 20% dari total tarif paket yang dipilih, dibayarkan setelah harga dan fasilitas dikonfirmasi admin untuk mengunci jadwal perjalanan. Cara pembayaran dan pelunasan sisanya dikonfirmasi admin saat booking lewat WhatsApp."),
     ("Bagaimana jika terjadi pembatalan?",
      "Kebijakan pembatalan dan perubahan jadwal dikonfirmasi admin saat booking. Jika ada perubahan rencana, segera hubungi admin lewat WhatsApp agar bisa dibicarakan solusinya."),
     ("Apakah tersedia layanan wisata rombongan?",
@@ -526,7 +578,7 @@ def page(path, title, desc, body, hero="", extra_ld=None, og_img="hero-kuningan"
 </head>
 <body>
 <header><div class="bar">
-<a class="logo" href="/"><span class="mark">M</span>MOEGI&nbsp;<span>TRIP</span></a>
+<a class="logo" href="/" aria-label="Moegi Trip — Beranda"><span class="mark" aria-hidden="true">M</span><span style="color:var(--green-deep)">Moegi</span>&nbsp;<span>Trip</span></a>
 <nav aria-label="Navigasi utama">{nav}</nav>
 <a class="btn wa" href="{wa_msg()}">Booking WhatsApp</a>
 </div></header>
@@ -544,6 +596,7 @@ def page(path, title, desc, body, hero="", extra_ld=None, og_img="hero-kuningan"
 <a href="/layanan/#wisata-kuliner-cirebon">Wisata Kuliner Cirebon</a><br>
 <a href="/layanan/#trip-mancing">Trip Mancing</a><br>
 <a href="/layanan/#antar-jemput-gunung-ciremai">Antar Jemput Gunung Ciremai</a><br>
+<a href="/layanan/#private-trip-luar-kota-cirebon">Private Trip Luar Kota Cirebon</a><br>
 <a href="/layanan/#rental-mobil-wisata">Rental Mobil Wisata</a></p></div>
 <div><h3>Jelajahi</h3>
 <p><a href="/destinasi/">Destinasi Wisata</a><br>
@@ -557,6 +610,7 @@ def page(path, title, desc, body, hero="", extra_ld=None, og_img="hero-kuningan"
 <p>WhatsApp booking: <a href="{wa_msg()}">0877-3000-0373</a><br>
 Instagram: <a href="{IG}">{IG_HANDLE}</a><br>
 {tiktok_html()}<br>
+Google Maps: <a href="{GMAPS_URL}">Petunjuk Arah</a><br>
 Area layanan: Cirebon, Kuningan, Majalengka</p></div>
 </div>
 <p class="note" style="color:#9fc7ae;margin-top:34px">© 2026 Moegi Trip · moegitrip.web.id · Foto destinasi dari media sosial, sumber tercantum di bawah tiap foto.</p>
@@ -619,8 +673,14 @@ def destination_cards(city, limit=None):
     items = DESTINATIONS[city][:limit] if limit else DESTINATIONS[city]
     out = ""
     for img, name, desc, act, when in items:
+        # Destinasi tanpa foto: pola visual hijau rapi, bukan foto karangan.
+        visual = (
+            img_tag(img, name + ", " + city) + credit(img) if img else
+            f'<div class="dest-visual" aria-hidden="true"><span>🌿</span>'
+            f"<strong>{name}</strong><small>Wisata {city}</small></div>"
+        )
         out += f"""<article class="card reveal">
-{img_tag(img, name + ', ' + city)}{credit(img)}
+{visual}
 <div class="body"><p><span class="tag">Wisata {city}</span></p>
 <h3>{name}</h3><p>{desc}</p>
 <p class="note"><strong>Aktivitas:</strong> {act}<br><strong>Saran waktu:</strong> {when}</p>
@@ -684,7 +744,7 @@ def build_home():
     )
     hero = f"""<section class="hero" style="padding-top:110px"><div class="wrap">
 <p class="eyebrow">Private Trip · Wisata Keluarga · Rental Mobil Wisata</p>
-<h1>Jelajahi Cirebon, Kuningan &amp; Majalengka Bersama Moegi Trip</h1>
+<h1>Melayani Tanpa Batas</h1>
 <p class="sub">Private Trip Nyaman, Fleksibel, dan Berkesan untuk Setiap Perjalanan.</p>
 <div class="cta">
 <a class="btn wa" href="{wa_msg()}">Konsultasi &amp; Booking</a>
@@ -787,10 +847,9 @@ def build_layanan():
     sections = ""
     for p in PACKAGES:
         inc = "".join(f"<li>{i}</li>" for i in p["termasuk"])
+        # Revisi Fredy 15 Des 2026: halaman Layanan & Tarif tanpa foto.
         sections += f"""
-<section id="{p['slug']}"><div class="wrap">
-<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:start;margin-top:0">
-<div class="reveal">{img_tag(p['img'], p['name'] + ' — Moegi Trip', cls='')}{credit(p['img'])}</div>
+<section id="{p['slug']}"><div class="wrap" style="max-width:860px">
 <div class="reveal">
 <p><span class="tag">{p['tag']}</span></p>
 <h2>{p['name']}</h2>
@@ -810,12 +869,47 @@ def build_layanan():
 <p class="note">Kebijakan overtime dan biaya tambahan lain dikonfirmasi admin saat booking.
 Rute dapat disesuaikan dengan permintaan pelanggan selama masih dalam area layanan dan durasi paket.</p>
 <p><a class="btn wa" href="{wa_msg(p['name'])}">Booking {p['name']} via WhatsApp</a></p>
-</div></div>
+</div>
+</div></section>"""
+    # Layanan baru dari Fredy 15 Des 2026, tanpa angka tarif.
+    luar_kota = f"""
+<section id="private-trip-luar-kota-cirebon"><div class="wrap" style="max-width:860px">
+<div class="reveal">
+<p><span class="tag">Luar Kota</span></p>
+<h2>Private Trip Luar Kota Cirebon</h2>
+<p>Selain rute Cirebon, Kuningan, dan Majalengka, Moegi Trip juga melayani
+private trip luar kota dari Cirebon menuju:</p>
+<div class="grid" style="margin-top:22px">
+<article class="card"><div class="body"><div class="icon">🏙️</div>
+<h3>Bandung</h3>
+<p>Private trip dari Cirebon ke Bandung bersama rombongan Anda.</p>
+<div class="foot"><a class="btn wa small" href="{wa_msg('Private Trip Luar Kota Cirebon — Bandung')}">Tanya Tarif via WhatsApp</a></div>
+</div></article>
+<article class="card"><div class="body"><div class="icon">🌆</div>
+<h3>Jakarta</h3>
+<p>Private trip dari Cirebon ke Jakarta bersama rombongan Anda.</p>
+<div class="foot"><a class="btn wa small" href="{wa_msg('Private Trip Luar Kota Cirebon — Jakarta')}">Tanya Tarif via WhatsApp</a></div>
+</div></article>
+<article class="card"><div class="body"><div class="icon">🏖️</div>
+<h3>Pangandaran</h3>
+<p>Private trip dari Cirebon ke Pangandaran bersama rombongan Anda.</p>
+<div class="foot"><a class="btn wa small" href="{wa_msg('Private Trip Luar Kota Cirebon — Pangandaran')}">Tanya Tarif via WhatsApp</a></div>
+</div></article>
+<article class="card"><div class="body"><div class="icon">🏛️</div>
+<h3>Yogyakarta</h3>
+<p>Private trip dari Cirebon ke Yogyakarta bersama rombongan Anda.</p>
+<div class="foot"><a class="btn wa small" href="{wa_msg('Private Trip Luar Kota Cirebon — Yogyakarta')}">Tanya Tarif via WhatsApp</a></div>
+</div></article>
+</div>
+<p style="margin-top:22px"><strong>Detail tarif hubungi WhatsApp
+<a href="{wa_msg('Private Trip Luar Kota Cirebon')}">0877-3000-0373</a>.</strong>
+Sampaikan kota tujuan, tanggal perjalanan, jumlah peserta, dan lokasi penjemputan,
+admin akan mengonfirmasi tarif serta ketersediaan jadwalnya.</p>
+<p><a class="btn wa" href="{wa_msg('Private Trip Luar Kota Cirebon')}">Tanya Private Trip Luar Kota via WhatsApp</a></p>
+</div>
 </div></section>"""
     rental = f"""
-<section id="rental-mobil-wisata" class="alt"><div class="wrap">
-<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:start;margin-top:0">
-<div class="reveal">{img_tag('perjalanan', 'Rental mobil wisata Cirebon — Moegi Trip', cls='')}</div>
+<section id="rental-mobil-wisata" class="alt"><div class="wrap" style="max-width:860px">
 <div class="reveal">
 <p><span class="tag">Mobil + Driver</span></p>
 <h2>Rental Mobil Wisata Cirebon</h2>
@@ -831,7 +925,7 @@ tanpa perlu menyetir dan mencari parkir sendiri.</p>
 <div><dt>Penyesuaian Rute</dt><dd>Bisa, sesuai kesepakatan</dd></div>
 </dl>
 <p><a class="btn wa" href="{wa_msg('Rental Mobil Wisata')}">Tanya Rental Mobil Wisata via WhatsApp</a></p>
-</div></div>
+</div>
 </div></section>"""
     body = f"""
 <section><div class="wrap">
@@ -841,6 +935,7 @@ tanpa perlu menyetir dan mencari parkir sendiri.</p>
 jenis kendaraan, dan ketentuan tambahan dikonfirmasi admin saat booking agar sesuai jumlah peserta Anda.</p></div>
 </div></section>
 {sections}
+{luar_kota}
 {rental}
 {cta_band()}
 """
@@ -882,7 +977,7 @@ atau lihat <a href="/rute/">contoh itinerary</a> untuk tiga wilayah.</p>
     URLS.append(page(
         "/destinasi/",
         "Destinasi Wisata Cirebon, Kuningan & Majalengka — Moegi Trip",
-        "Destinasi wisata Cirebon (Keraton Kasepuhan, Gua Sunyaragi, Batik Trusmi, kuliner nasi jamblang), Kuningan (Telaga Cicerem, Curug Putri, Gunung Ciremai), dan Majalengka (Terasering Panyaweuyan, Curug Muara Jaya, Situ Cipanten) bersama Moegi Trip.",
+        "Destinasi wisata Cirebon (Keraton Kasepuhan, Gua Sunyaragi, Batik Trusmi, kuliner nasi jamblang), Kuningan (Telaga Biru Cicerem, Waduk Darma, Sungai Cipaniis, Curug Putri, Curug Sidomba, Woodland, Cibulan, Gedung Linggarjati, Arunika), dan Majalengka (Terasering Panyaweuyan, Curug Muara Jaya, Situ Cipanten, Curug Ibun Pelangi) bersama Moegi Trip.",
         body,
         hero=page_hero("Destinasi Wisata Cirebon, Kuningan & Majalengka",
                        "Telaga, curug, keraton, kuliner, sampai terasering — semua bisa dijelajahi dengan private trip yang fleksibel.",
@@ -899,17 +994,15 @@ serta permintaan pelanggan. Urutan dan lama berhenti di tiap titik fleksibel.</p
 {itinerary_cards()}
 </div></section>
 
-<section class="alt"><div class="wrap" style="max-width:860px">
-<h2>Rute Terlaris: Kuningan–Majalengka</h2>
-<p>Rute paling sering dibooking tamu Moegi Trip: <strong>Telaga Cicerem, Waduk Darma, dan Curug Putri</strong>,
-ditambah destinasi lain sesuai waktu. Private trip 12 jam Rp650.000 sudah termasuk BBM, driver, dan parkir.</p>
-<p>Baca artikelnya: <a href="/artikel/private-trip-kuningan-sehari-dari-cirebon/">Private Trip Kuningan Sehari dari Cirebon</a>.
-Untuk pendaki, ada layanan <a href="/layanan/#antar-jemput-gunung-ciremai">antar jemput Gunung Ciremai</a>
-dan artikel <a href="/artikel/antar-jemput-gunung-ciremai-dari-cirebon/">Antar Jemput Gunung Ciremai dari Cirebon</a>.</p>
+<section class="alt"><div class="wrap rute-copy" style="max-width:860px">
+<h2>Rute Terlaris: Kuningan – Majalengka</h2>
+<p>Rute yang paling sering dibooking tamu Moegi Trip adalah rute Kuningan – Majalengka, dengan pemberhentian utama di <strong>Telaga Cicerem, Waduk Darma, dan Curug Putri</strong>, ditambah destinasi lain sesuai waktu yang tersedia.</p>
+<p>Private trip selama 12 jam dikenakan tarif Rp650.000, dan tarif tersebut sudah termasuk BBM, driver, dan parkir.</p>
+<p>Baca gambaran lengkapnya pada artikel <a href="/artikel/private-trip-kuningan-sehari-dari-cirebon/">Private Trip Kuningan Sehari dari Cirebon</a>. Untuk pendaki, tersedia layanan <a href="/layanan/#antar-jemput-gunung-ciremai">antar jemput Gunung Ciremai</a>, yang juga dibahas pada artikel <a href="/artikel/antar-jemput-gunung-ciremai-dari-cirebon/">Antar Jemput Gunung Ciremai dari Cirebon</a>.</p>
 <h2 style="margin-top:1.6em">Request Rute Sendiri</h2>
-<p>Punya daftar destinasi sendiri di Cirebon, Kuningan, atau Majalengka? Sampaikan lewat WhatsApp,
-admin membantu menyusun urutan rute yang masuk akal dalam durasi paket dan mengonfirmasi tarifnya.</p>
-<p><a class="btn wa" href="{wa_msg()}">Diskusikan Rute via WhatsApp</a>
+<p>Punya daftar destinasi sendiri di Cirebon, Kuningan, atau Majalengka? Sampaikan daftar tersebut lewat WhatsApp.</p>
+<p>Admin akan membantu menyusun urutan rute yang masuk akal dalam durasi paket, lalu mengonfirmasi tarifnya sebelum perjalanan dimulai.</p>
+<p style="margin-top:24px"><a class="btn wa" href="{wa_msg()}">Diskusikan Rute via WhatsApp</a>&nbsp;
 <a class="btn ghost" href="/destinasi/">Lihat Semua Destinasi</a></p>
 </div></section>
 {cta_band()}
@@ -986,7 +1079,7 @@ def build_cara_booking():
         ("Hubungi Admin via WhatsApp", "Chat <a href='" + wa_msg() + "'>0877-3000-0373</a> untuk konsultasi dan booking."),
         ("Diskusikan Rencana Perjalanan", "Sampaikan destinasi, tanggal, jumlah peserta, dan titik penjemputan yang diinginkan."),
         ("Konfirmasi Harga dan Fasilitas", "Admin mengonfirmasi tarif, fasilitas yang termasuk, dan ketersediaan tanggal sebelum berangkat."),
-        ("Pembayaran DP", "Lakukan pembayaran DP sesuai ketentuan yang disepakati dengan admin."),
+        ("Pembayaran DP", "Lakukan pembayaran DP sebesar <strong>20% dari total tarif</strong> untuk mengunci jadwal perjalanan Anda. Sisa pembayaran dan cara pelunasannya dikonfirmasi admin saat booking."),
         ("Terima Konfirmasi Booking", "Setelah pembayaran, Anda menerima konfirmasi booking dari admin."),
         ("Nikmati Perjalanan", "Driver menjemput di titik yang disepakati. Tinggal duduk dan nikmati perjalanan bersama Moegi Trip."),
     ]
@@ -1005,13 +1098,18 @@ def build_cara_booking():
 
 <section class="alt"><div class="wrap" style="max-width:860px">
 <h2>Kebijakan Pembayaran, Pembatalan &amp; Perubahan Jadwal</h2>
-<!-- PLACEHOLDER ADMIN: isi ketentuan resmi DP, pelunasan, pembatalan,
-     dan perubahan jadwal di bagian ini bila sudah ditetapkan. -->
-<div class="placeholder reveal">
-<p style="margin:0">Ketentuan pembayaran DP, pelunasan, pembatalan, dan perubahan jadwal
-dikonfirmasi admin saat booking, bersamaan dengan konfirmasi harga dan fasilitas.
+<div class="reveal">
+<p><strong>Pembayaran DP adalah sebesar 20% dari total tarif</strong> paket yang dipilih.
+DP dibayarkan setelah harga dan fasilitas dikonfirmasi admin, sebagai tanda jadi untuk
+mengunci jadwal perjalanan Anda. Cara pembayaran dan ketentuan pelunasan sisanya
+dikonfirmasi admin saat booking.</p>
+<!-- PLACEHOLDER ADMIN: isi ketentuan resmi pembatalan dan perubahan
+     jadwal di bagian ini bila sudah ditetapkan. -->
+<div class="placeholder">
+<p style="margin:0">Ketentuan pembatalan dan perubahan jadwal dikonfirmasi admin saat booking.
 Jika ada perubahan rencana, segera hubungi admin lewat
 <a href="{wa_msg()}">WhatsApp 0877-3000-0373</a> agar bisa dibicarakan solusinya.</p></div>
+</div>
 <p style="margin-top:22px">Masih ada pertanyaan? Lihat halaman <a href="/faq/">FAQ</a>
 atau langsung chat admin.</p>
 </div></section>
@@ -1020,7 +1118,7 @@ atau langsung chat admin.</p>
     URLS.append(page(
         "/cara-booking/",
         "Cara Booking — Moegi Trip | Booking Private Trip via WhatsApp",
-        "Cara booking Moegi Trip: pilih paket wisata, hubungi admin WhatsApp 0877-3000-0373, diskusikan destinasi dan tanggal, konfirmasi harga, pembayaran DP, terima konfirmasi booking, lalu berangkat.",
+        "Cara booking Moegi Trip: pilih paket wisata, hubungi admin WhatsApp 0877-3000-0373, diskusikan destinasi dan tanggal, konfirmasi harga, pembayaran DP 20% dari total tarif, terima konfirmasi booking, lalu berangkat.",
         body,
         hero=page_hero("Cara Booking Moegi Trip",
                        "Booking private trip, wisata keluarga, sampai antar jemput Gunung Ciremai cukup lewat WhatsApp.",
@@ -1054,7 +1152,8 @@ jumlah peserta dan tanggal dikonfirmasi admin saat booking.</p></div>
 def build_kontak():
     options = "".join(
         f'<option value="{p["name"]}">{p["name"]} — {p["price"]}</option>' for p in PACKAGES
-    ) + '<option value="Rental Mobil Wisata">Rental Mobil Wisata</option>' \
+    ) + '<option value="Private Trip Luar Kota Cirebon">Private Trip Luar Kota Cirebon (Bandung / Jakarta / Pangandaran / Yogyakarta)</option>' \
+        '<option value="Rental Mobil Wisata">Rental Mobil Wisata</option>' \
         '<option value="Lainnya / konsultasi rute">Lainnya / konsultasi rute</option>'
     tiktok_card = (
         f'<p><a href="https://www.tiktok.com/@{TIKTOK_HANDLE.lstrip("@")}">{TIKTOK_HANDLE}</a></p>'
@@ -1084,6 +1183,11 @@ dan mengonfirmasi tarif serta ketersediaan tanggal.</p>
 <article class="card"><div class="body"><div class="icon">🎵</div>
 <h3>TikTok</h3>
 {tiktok_card}
+</div></article>
+<article class="card"><div class="body"><div class="icon">🗺️</div>
+<h3>Google Maps</h3>
+<p><a href="{GMAPS_URL}">Petunjuk Arah ke Moegi Trip</a></p>
+<p>Buka lokasi Moegi Trip di Google Maps untuk petunjuk arah.</p>
 </div></article>
 <article class="card"><div class="body"><div class="icon">📍</div>
 <h3>Area Layanan</h3>

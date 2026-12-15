@@ -15,8 +15,13 @@ Halaman:
 - `/` Beranda — hero, keunggulan, layanan unggulan, paket & tarif,
   destinasi favorit per kota, 3 contoh itinerary, mengapa memilih,
   testimoni (placeholder), galeri, FAQ, CTA penutup
-- `/layanan/` Layanan & tarif detail per paket + rental mobil wisata
-- `/destinasi/` Destinasi Cirebon, Kuningan, Majalengka (BARU)
+- `/layanan/` Layanan & tarif detail per paket (tanpa foto) + private
+  trip luar kota Cirebon (Bandung, Jakarta, Pangandaran, Yogyakarta,
+  tarif via WhatsApp) + rental mobil wisata
+- `/destinasi/` Destinasi Cirebon, Kuningan (Telaga Biru Cicerem, Waduk
+  Darma, Sungai Cipaniis, Curug Putri, Curug Sidomba, Woodland, Cibulan,
+  Gedung Linggarjati, Arunika, kaki Gunung Ciremai), Majalengka
+  (termasuk Curug Ibun Pelangi)
 - `/rute/` Rute & contoh itinerary
 - `/galeri/` Galeri dengan filter kategori
 - `/cara-booking/` 7 tahap booking + kebijakan (placeholder)
@@ -34,9 +39,18 @@ sekali antar Rp400.000. Foto destinasi dari media sosial dengan kredit
 kecil di bawah foto (daftar sumber: workspace/moegi-trip/foto-destinasi-sumber/).
 
 Placeholder menunggu data Fredy (cari "PLACEHOLDER ADMIN" di build_site.py):
-kapasitas penumpang, jenis kendaraan, kebijakan DP/pembatalan/perubahan
-jadwal/overtime, testimoni asli, foto kendaraan asli. TikTok sudah diisi
-@tourtravelguidewisata (konfirmasi Fredy 15 Des 2026).
+kapasitas penumpang, jenis kendaraan, kebijakan
+pembatalan/perubahan jadwal/overtime, testimoni asli, foto kendaraan
+asli. TikTok sudah diisi @tourtravelguidewisata dan Google Maps
+https://maps.app.goo.gl/5wANvDab5kFZAcCj7 ada di kontak + footer semua
+halaman (konfirmasi Fredy 15 Des 2026).
+
+Revisi Fredy 15 Des 2026 sore: logo header "Moegi Trip" (M tidak dobel),
+hero "Melayani Tanpa Batas", destinasi Kuningan/Majalengka ditambah
+(kartu tanpa foto memakai pola visual hijau, bukan foto karangan),
+spasi halaman Rute & Itinerary dirapikan, DP booking 20% dari total
+tarif, foto halaman Layanan & Tarif dihapus, layanan Private Trip
+Luar Kota Cirebon ditambahkan tanpa angka tarif.
 
 ## Regenerasi
 `python3 build_site.py` membangun ulang semua halaman, CSS, JS, WebP,
