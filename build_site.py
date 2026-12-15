@@ -578,7 +578,7 @@ def page(path, title, desc, body, hero="", extra_ld=None, og_img="hero-kuningan"
 </head>
 <body>
 <header><div class="bar">
-<a class="logo" href="/" aria-label="Moegi Trip — Beranda"><span class="mark" aria-hidden="true">M</span><span style="color:var(--green-deep)">Moegi</span>&nbsp;<span>Trip</span></a>
+<a class="logo" href="/" aria-label="Moegi Trip — Beranda"><span style="color:var(--green-deep)">Moegi</span>&nbsp;<span>Trip</span></a>
 <nav aria-label="Navigasi utama">{nav}</nav>
 <a class="btn wa" href="{wa_msg()}">Booking WhatsApp</a>
 </div></header>
