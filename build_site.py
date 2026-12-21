@@ -269,6 +269,9 @@ PHOTOS = {
     "destinasi-terasering-panyaweuyan": ("Terasering Panyaweuyan, Majalengka", "alfiinurfauziah_", "https://www.instagram.com/p/DaKySVrmhdt/"),
     "destinasi-curug-muara-jaya": ("Curug Muara Jaya, Majalengka", "_rryy02", "https://www.instagram.com/p/DgkjM-3kqkq/"),
     "destinasi-situ-cipanten": ("Situ Cipanten, Majalengka", "adindacdr", "https://www.instagram.com/p/DaEqzzsGOoI/"),
+    # Foto lampiran Fredy 21 Des 2026 untuk artikel keluarga; tanpa kredit akun.
+    "artikel-telaga-cicerem-keluarga": ("Telaga Biru Cicerem, Kuningan", "", ""),
+    "artikel-arunika-kuningan-sore": ("Joglo Arunika, Kuningan", "", ""),
 }
 
 # PLACEHOLDER ADMIN: isi username TikTok Moegi Trip di sini bila sudah
@@ -286,6 +289,8 @@ def credit(img):
     if img not in PHOTOS:
         return ""
     _, akun, url = PHOTOS[img]
+    if not akun:
+        return ""
     return f'<span class="credit">Foto: <a href="{url}" rel="noopener">@{akun} / Instagram</a></span>'
 
 
@@ -540,7 +545,7 @@ def tiktok_html():
     return "TikTok: segera hadir"
 
 
-def page(path, title, desc, body, hero="", extra_ld=None, og_img="hero-kuningan"):
+def page(path, title, desc, body, hero="", extra_ld=None, og_img="hero-kuningan", footer_private_trip=True):
     nav = "".join(
         f'<a href="{u}"{" aria-current=\"page\"" if u == path else ""}>{n}</a>'
         for n, u in NAV
@@ -558,6 +563,8 @@ def page(path, title, desc, body, hero="", extra_ld=None, og_img="hero-kuningan"
         f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>'
         for x in lds
     )
+    footer_private = ('<a href="/layanan/#private-trip-12-jam">Private Trip 12 Jam</a><br>\n'
+                      if footer_private_trip else "")
     html = f"""<!DOCTYPE html>
 <html lang="id">
 <head>
@@ -591,8 +598,7 @@ def page(path, title, desc, body, hero="", extra_ld=None, og_img="hero-kuningan"
 <div><h3>Moegi Trip</h3>
 <p>Private trip, wisata keluarga, wisata kuliner, trip mancing, rental mobil wisata, dan antar jemput Gunung Ciremai di Cirebon, Kuningan, dan Majalengka.</p></div>
 <div><h3>Layanan</h3>
-<p><a href="/layanan/#private-trip-12-jam">Private Trip 12 Jam</a><br>
-<a href="/layanan/#paket-libur-keluarga">Paket Libur Keluarga</a><br>
+<p>{footer_private}<a href="/layanan/#paket-libur-keluarga">Paket Libur Keluarga</a><br>
 <a href="/layanan/#wisata-kuliner-cirebon">Wisata Kuliner Cirebon</a><br>
 <a href="/layanan/#trip-mancing">Trip Mancing</a><br>
 <a href="/layanan/#antar-jemput-gunung-ciremai">Antar Jemput Gunung Ciremai</a><br>
@@ -1297,9 +1303,9 @@ def build_artikel():
     # sebagai perkiraan yang bisa berubah di loket.
     keluarga_faq = [
         ("Berapa tarif paket wisata keluarga Kuningan di Moegi Trip?",
-         "Private Trip 12 Jam Rp650.000 per trip, bukan per orang, sudah termasuk BBM, driver, dan parkir. Paket Libur Keluarga Rp750.000. Booking cukup DP 20%. Pada peak season 24 Desember 2026 sampai 3 Januari 2027 tarif naik 25%: Private Trip 12 Jam Rp815.000 dan Paket Libur Keluarga Rp940.000. Di luar tanggal itu tarif berlaku normal."),
+         "Paket Libur Keluarga Rp750.000 per trip, bukan per orang. Booking cukup DP 20%. Pada peak season 24 Desember 2026 sampai 3 Januari 2027 tarifnya Rp940.000. Di luar tanggal itu tarif berlaku normal."),
         ("Apakah tiket masuk destinasi sudah termasuk tarif trip?",
-         "Belum. Tarif Moegi Trip adalah tarif perjalanan per trip termasuk BBM, driver, dan parkir. Tiket masuk tiap destinasi dibayar sendiri di loket; harga yang disebut di artikel ini perkiraan dan bisa berubah, terutama pada musim liburan."),
+         "Belum. Tiket masuk tiap destinasi dibayar sendiri di loket; harga yang disebut di artikel ini perkiraan dan bisa berubah, terutama pada musim liburan."),
         ("Bisa mengubah urutan atau pilihan destinasi?",
          "Bisa. Rute wisata keluarga di Kuningan ini gambaran urutan yang enak seharian, bukan jadwal kaku. Urutan, lama berhenti, dan pilihan destinasi bisa disesuaikan dengan kebutuhan keluarga, misalnya mengganti Cibulan dengan Gedung Perundingan Linggarjati yang lebih santai."),
         ("Bagaimana cara booking paket wisata keluarga Kuningan?",
@@ -1313,7 +1319,7 @@ def build_artikel():
 <p>Empat titik ini cukup untuk satu hari penuh dengan tempo keluarga. Urutannya tidak kaku — rute dan lama berhenti di setiap titik bisa disesuaikan dengan kebutuhan rombongan. Harga tiket masuk yang disebut di artikel ini adalah perkiraan dari informasi publik per Desember 2026 dan bisa berubah di loket, terutama pada musim liburan.</p>
 <h2>1. Telaga Biru Cicerem — pagi yang jernih</h2>
 <p>Berangkat pagi dari Cirebon dan jadikan Telaga Biru Cicerem di Desa Kaduela, Kecamatan Pasawahan, pemberhentian pertama. Usahakan tiba sebelum pukul 10.00: cahaya di permukaan air paling bagus dan antrean ayunan gantung berlatar telaga belum panjang. Airnya jernih berwarna hijau toska, ikan terlihat dari tepi, dan anak-anak senang mengamatinya dari dekat.</p>
-{photo_fig("destinasi-telaga-cicerem")}
+{photo_fig("artikel-telaga-cicerem-keluarga", alt="Ayunan gantung di atas air biru Telaga Biru Cicerem Kuningan, destinasi paket wisata keluarga Kuningan")}
 <p>Tiket masuknya sekitar Rp15.000–20.000 per orang, buka setiap hari pukul 08.00–17.00. Luangkan sekitar satu sampai satu setengah jam untuk berjalan santai dan berfoto, lalu lanjutkan perjalanan sebelum telaga makin ramai.</p>
 <h2>2. Woodland Kuningan — jatah anak-anak bermain</h2>
 <p>Dari Cicerem, perjalanan berlanjut ke Woodland di Desa Setianegara, Kecamatan Cilimus. Inilah pemberhentian favorit anak-anak dalam rute wisata keluarga di Kuningan: perosotan pelangi, kolam renang di tengah hutan pinus, flying fox, panahan, dan outbound. Orang tua bisa duduk piknik di bawah pepohonan yang sejuk sambil mengawasi anak bermain.</p>
@@ -1324,6 +1330,7 @@ def build_artikel():
 <h2>4. Joglo Arunika — penutup menghadap Gunung Ciremai</h2>
 <p>Penutup hari paling enak di Joglo Arunika, kawasan Palutungan, Desa Cisantana, Kecamatan Cigugur. Tempat makan bernuansa Jepang ini menghadap langsung ke Gunung Ciremai dengan udara sejuk khas pegunungan. Keluarga bisa makan kuliner Nusantara sambil menikmati pemandangan, dan yang berani bisa mencoba Sky Walk, jembatan kaca dengan tiket sekitar Rp20.000 per orang.</p>
 <p>Arunika buka pukul 10.00–21.00 pada hari biasa dan 08.00–21.00 pada akhir pekan, jadi paling fleksibel ditaruh terakhir sebelum perjalanan pulang ke Cirebon.</p>
+{photo_fig("artikel-arunika-kuningan-sore", alt="Suasana sore bernuansa Jepang dengan lampion di Joglo Arunika Kuningan untuk wisata keluarga di Kuningan")}
 <h2>Alternatif lebih santai: Gedung Perundingan Linggarjati</h2>
 <p>Bila rombongan membawa orang tua atau ingin tempo yang lebih pelan, Cibulan bisa diganti Gedung Perundingan Linggarjati. Wisata sejarah ini tiketnya mulai sekitar Rp5.000, suasananya tenang, dan anak-anak bisa sekalian belajar sejarah perundingan Linggarjati. Pilihan destinasi lain bisa dilihat di halaman <a href="/destinasi/">Destinasi Wisata</a>.</p>
 <h2>Perkiraan urutan seharian</h2>
@@ -1333,30 +1340,29 @@ def build_artikel():
 <li><strong>Sore</strong> — berendam di Cibulan sebelum tutup pukul 17.00.</li>
 <li><strong>Petang sampai malam</strong> — makan dan bersantai di Joglo Arunika, lalu pulang ke Cirebon.</li>
 </ul>
-<p>Jam-jam di atas perkiraan gambaran, bukan jadwal kaku. Pada musim liburan, terutama libur Natal dan Tahun Baru, jalur penghubung Kabupaten Cirebon dengan Kabupaten Kuningan mendapat perhatian khusus dari Satlantas Polresta Cirebon dan sistem buka-tutup kendaraan dapat diberlakukan bila kondisi di lapangan membutuhkan, menurut Kasat Lantas Polresta Cirebon AKP Adhi Prasidya Danahiswara. Karena itu, berangkat lebih awal jauh lebih aman daripada berangkat mepet.</p>
+<p>Jam-jam di atas perkiraan gambaran, bukan jadwal kaku. Supaya perjalanan keluarga tetap santai, berangkatlah lebih awal, siapkan baju ganti untuk anak, dan beri jeda istirahat di antara destinasi. Urutan dan lama berhenti bisa disesuaikan dengan kondisi rombongan pada hari perjalanan.</p>
 <h2>Tarif paket wisata keluarga Kuningan bersama Moegi Trip</h2>
-<p>Dengan private trip, keluarga tidak perlu menyetir sendiri, mencari parkir di setiap titik, atau mengejar jadwal rombongan lain. Tarifnya <strong>per trip, bukan per orang</strong>, dan rute fleksibel mengikuti kebutuhan keluarga.</p>
+<p>Dengan Paket Libur Keluarga, keluarga tidak perlu menyetir sendiri, mencari parkir di setiap titik, atau mengejar jadwal rombongan lain. Tarifnya <strong>per trip, bukan per orang</strong>, dan rute fleksibel mengikuti kebutuhan keluarga.</p>
 <ul class="tick">
-<li><strong>Private Trip 12 Jam: Rp650.000 per trip</strong>, termasuk BBM, driver, dan parkir, untuk area Kuningan, Cirebon, atau Majalengka.</li>
-<li><strong>Paket Libur Keluarga: Rp750.000</strong>, untuk liburan keluarga yang lebih santai.</li>
+<li><strong>Paket Libur Keluarga: Rp750.000 per trip</strong>, untuk liburan keluarga yang lebih santai.</li>
 <li><strong>DP cukup 20%</strong> untuk mengamankan tanggal perjalanan.</li>
-<li><strong>Peak season 24 Desember 2026–3 Januari 2027</strong> tarif naik 25%: Private Trip 12 Jam Rp815.000 dan Paket Libur Keluarga Rp940.000. Di luar tanggal itu tarif berlaku normal.</li>
+<li><strong>Peak season 24 Desember 2026–3 Januari 2027</strong> tarif Paket Libur Keluarga Rp940.000. Di luar tanggal itu tarif berlaku normal.</li>
 </ul>
-<p>Tiket masuk destinasi dibayar sendiri di loket dan tidak termasuk tarif trip. Rincian semua layanan ada di halaman <a href="/layanan/">Layanan &amp; Tarif</a>, contoh itinerary lain di halaman <a href="/rute/">Rute &amp; Itinerary</a>, dan gambaran rute Kuningan lainnya di artikel <a href="/artikel/private-trip-kuningan-sehari-dari-cirebon/">Private Trip Kuningan Sehari dari Cirebon</a>.</p>
+<p>Tiket masuk destinasi dibayar sendiri di loket dan tidak termasuk tarif trip. Rincian semua layanan ada di halaman <a href="/layanan/">Layanan &amp; Tarif</a>, contoh itinerary lain di halaman <a href="/rute/">Rute &amp; Itinerary</a>.</p>
 <h2>Pertanyaan yang sering diajukan</h2>
 {faq_items(keluarga_faq)}
 <h2>Booking paket wisata keluarga Kuningan</h2>
 <p>Siap mengajak keluarga liburan ke Kuningan? Chat WhatsApp Moegi Trip di 0877-3000-0373, sebutkan tanggal perjalanan, jumlah rombongan, titik jemput, dan destinasi yang diinginkan. Tarif dan ketersediaan tanggal dikonfirmasi sebelum berangkat.</p>
-<p><a class="btn wa" href="{wa_msg('Paket Wisata Keluarga Kuningan')}">Booking Paket Ini via WhatsApp</a></p>
+<p><a class="btn wa" href="{wa_msg('Paket Libur Keluarga — Paket Wisata Keluarga Kuningan')}">Booking Paket Ini via WhatsApp</a></p>
 </div></section>
 {cta_band()}
 """
     URLS.append(page(
         "/artikel/paket-wisata-keluarga-kuningan/",
         "Paket Wisata Keluarga Kuningan Sehari — Telaga Cicerem, Woodland, Cibulan, Arunika | Moegi Trip",
-        "Paket wisata keluarga Kuningan seharian dari Cirebon: Telaga Biru Cicerem, Woodland, Cibulan, dan Joglo Arunika. Private trip 12 jam Rp650.000 per trip, DP 20%. Booking WA 0877-3000-0373.",
-        keluarga, og_img="destinasi-telaga-cicerem",
-        extra_ld=[faq_ld(keluarga_faq)]))
+        "Paket wisata keluarga Kuningan seharian dari Cirebon: Telaga Biru Cicerem, Woodland, Cibulan, dan Joglo Arunika. Paket Libur Keluarga Rp750.000 per trip, DP 20%. Booking WA 0877-3000-0373.",
+        keluarga, og_img="artikel-telaga-cicerem-keluarga",
+        extra_ld=[faq_ld(keluarga_faq)], footer_private_trip=False))
 
 
 def build_assets():
