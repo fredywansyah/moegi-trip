@@ -30,7 +30,9 @@ Halaman:
   TikTok @tourtravelguidewisata, formulir konsultasi ke WhatsApp
 - `/artikel/private-trip-kuningan-sehari-dari-cirebon/` (URL lama)
 - `/artikel/antar-jemput-gunung-ciremai-dari-cirebon/` (URL lama)
-- `sitemap.xml` (10 URL), `robots.txt`, `404.html`
+- `/artikel/paket-wisata-keluarga-kuningan/` (artikel SEO 21 Des 2026,
+  keyword "Paket Wisata Keluarga Kuningan" + "Wisata Keluarga di Kuningan")
+- `sitemap.xml` (11 URL), `robots.txt`, `404.html`
 
 Fakta resmi saja: private trip 12 jam Rp650.000 (BBM, driver, parkir),
 paket libur keluarga Rp750.000, wisata kuliner Cirebon Rp500.000,
