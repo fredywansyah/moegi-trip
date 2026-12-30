@@ -20,7 +20,8 @@ WA = f"https://wa.me/{WA_NUM}"
 IG = "https://www.instagram.com/tourandtravelguidecirebon"
 IG_HANDLE = "@tourandtravelguidecirebon"
 # Aplikasi pemesanan open trip (form data diri, denah kursi, DP, unggah
-# bukti pembayaran, kirim ke WhatsApp). Disematkan di halaman /open-trip/.
+# bukti pembayaran, kirim ke WhatsApp). Ditautkan dari halaman /open-trip/
+# lewat kartu CTA (iframe ke muse.ai diblokir ERR_BLOCKED_BY_RESPONSE).
 OPEN_TRIP_FORM_URL = ("https://muse.ai/s/aplikasi-pemesanan-open-trip-"
                       "xwxp6xlxgfxzoxlpa/iILu6FuCxhLVN2lgL7WfIsqkQOJ8hFJ9jsG2r-hA-Ys")
 
@@ -213,10 +214,15 @@ footer h3{color:#fff}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
-/* Sematan form pemesanan open trip */
-.booking-embed{background:#fff;border:1px solid var(--line);border-radius:var(--radius);
- box-shadow:var(--shadow);overflow:hidden;margin-top:30px}
-.booking-embed iframe{display:block;width:100%;min-height:1500px;border:0}
+/* Kartu CTA pemesanan open trip */
+.booking-cta{background:linear-gradient(135deg,var(--green-dark),var(--green));
+ color:#fff;border-radius:var(--radius);box-shadow:var(--shadow);
+ padding:38px 32px;margin-top:30px}
+.booking-cta h3{color:#fff;font-size:25px;margin-bottom:6px}
+.booking-steps{margin:18px 0 28px;padding-left:24px}
+.booking-steps li{margin-bottom:12px}
+.booking-cta .btn{font-size:18px;padding:16px 36px}
+.booking-cta .note{color:#d7ecdd;margin:18px 0 0}
 @media (max-width:640px){
  section{padding:46px 0}.hero{padding:74px 0 64px}
  nav{order:3;width:100%;margin-left:0}
@@ -1065,14 +1071,23 @@ Situ Cipanten. Kuota hanya 6 orang, jadi kursi cepat habis.</p></div>
 <p class="lead">Isi data diri, pilih tanggal, titik kumpul, dan kursi pada
 denah, bayar DP 20%, unggah bukti pembayarannya, lalu kirim. Data Anda
 langsung masuk ke WhatsApp Moegi Trip 0877-3000-0373.</p></div>
-<div class="booking-embed reveal">
-<iframe src="{OPEN_TRIP_FORM_URL}" title="Form pemesanan Open Trip Jelajah Majalengka Moegi Trip"
- loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+<div class="booking-cta reveal">
+<h3>Cara Pesan Kursi Anda</h3>
+<ol class="booking-steps">
+<li>Ketuk tombol <strong>Buka Form Pemesanan</strong> di bawah ini.</li>
+<li>Pilih tanggal <strong>1, 3, 5, atau 10 Januari 2027</strong>, titik kumpul
+di Bandung, dan kursi Anda pada denah mobil. Kursi 1 di depan ada tambahan
+biaya Rp25.000; kursi yang sudah terbooking tidak bisa dipilih.</li>
+<li>Isi data diri, transfer <strong>DP 20%</strong> ke rekening BCA (detail
+rekening tampil di form pemesanan), lalu unggah bukti pembayarannya (JPG).</li>
+<li>Kirim — data pemesanan Anda langsung masuk ke WhatsApp Moegi Trip
+0877-3000-0373. Lampirkan juga screenshot bukti pembayaran di chat yang sama.</li>
+</ol>
+<p class="center" style="margin:0">
+<a class="btn light" href="{OPEN_TRIP_FORM_URL}" target="_blank" rel="noopener">Buka Form Pemesanan</a></p>
+<p class="center note">Kuota hanya 6 kursi per tanggal keberangkatan —
+amankan kursi Anda sebelum habis.</p>
 </div>
-<p class="center" style="margin-top:24px">
-<a class="btn wa" href="{OPEN_TRIP_FORM_URL}" target="_blank" rel="noopener">Buka Form Pemesanan</a></p>
-<p class="center note">Bila form di atas tidak tampil di perangkat Anda,
-ketuk tombol <strong>Buka Form Pemesanan</strong> untuk membukanya di tab baru.</p>
 </div></section>
 {cta_band()}
 """
@@ -1104,7 +1119,7 @@ ketuk tombol <strong>Buka Form Pemesanan</strong> untuk membukanya di tab baru.<
         "Open trip Majalengka one day trip dari Bandung: Terasering Panyaweuyan, Curug Ibun Pelangi, nasi liwet Sinapeul, Situ Cipanten. Rp330.000/orang, kuota 6, tanggal 1, 3, 5, 10 Januari 2027. Pilih kursi dan pesan online, DP 20%.",
         body,
         hero=page_hero("Open Trip Jelajah Majalengka",
-                       "One day trip dari Bandung, Rp330.000/orang, kuota hanya 6 orang. Pilih kursi Anda dan pesan langsung di halaman ini.",
+                       "One day trip dari Bandung, Rp330.000/orang, kuota hanya 6 orang. Pilih kursi Anda dan pesan lewat form pemesanan online.",
                        "Open Trip"),
         extra_ld=[ld], og_img="destinasi-terasering-panyaweuyan"))
 

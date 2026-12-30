@@ -19,9 +19,11 @@ Halaman:
   trip luar kota Cirebon (Bandung, Jakarta, Pangandaran, Yogyakarta,
   tarif via WhatsApp) + rental mobil wisata
 - `/open-trip/` Open Trip Jelajah Majalengka dari Bandung
-  (Rp330.000/orang, kuota 6, 1/3/5/10 Jan 2027) + sematan aplikasi
-  pemesanan (form data diri, denah kursi, DP 20% BCA, unggah bukti
-  JPG, kirim ke WhatsApp) dan tombol fallback ke tautan aplikasi
+  (Rp330.000/orang, kuota 6, 1/3/5/10 Jan 2027) + kartu CTA ke
+  aplikasi pemesanan (form data diri, denah kursi, DP 20% BCA, unggah
+  bukti JPG, kirim ke WhatsApp). Iframe aplikasi diblokir
+  (ERR_BLOCKED_BY_RESPONSE dari muse.ai, terverifikasi 30 Des 2026),
+  jadi jangan sematkan lagi; tombol membuka tautan aplikasi di tab baru
 - `/destinasi/` Destinasi Cirebon, Kuningan (Telaga Biru Cicerem, Waduk
   Darma, Sungai Cipaniis, Curug Putri, Curug Sidomba, Woodland, Cibulan,
   Gedung Linggarjati, Arunika, kaki Gunung Ciremai), Majalengka
