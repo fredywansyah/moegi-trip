@@ -18,6 +18,10 @@ Halaman:
 - `/layanan/` Layanan & tarif detail per paket (tanpa foto) + private
   trip luar kota Cirebon (Bandung, Jakarta, Pangandaran, Yogyakarta,
   tarif via WhatsApp) + rental mobil wisata
+- `/open-trip/` Open Trip Jelajah Majalengka dari Bandung
+  (Rp330.000/orang, kuota 6, 1/3/5/10 Jan 2027) + sematan aplikasi
+  pemesanan (form data diri, denah kursi, DP 20% BCA, unggah bukti
+  JPG, kirim ke WhatsApp) dan tombol fallback ke tautan aplikasi
 - `/destinasi/` Destinasi Cirebon, Kuningan (Telaga Biru Cicerem, Waduk
   Darma, Sungai Cipaniis, Curug Putri, Curug Sidomba, Woodland, Cibulan,
   Gedung Linggarjati, Arunika, kaki Gunung Ciremai), Majalengka
@@ -32,7 +36,7 @@ Halaman:
 - `/artikel/antar-jemput-gunung-ciremai-dari-cirebon/` (URL lama)
 - `/artikel/paket-wisata-keluarga-kuningan/` (artikel SEO 21 Des 2026,
   keyword "Paket Wisata Keluarga Kuningan" + "Wisata Keluarga di Kuningan")
-- `sitemap.xml` (11 URL), `robots.txt`, `404.html`
+- `sitemap.xml` (12 URL), `robots.txt`, `404.html`
 
 Fakta resmi saja: private trip 12 jam Rp650.000 (BBM, driver, parkir),
 paket libur keluarga Rp750.000, wisata kuliner Cirebon Rp500.000,

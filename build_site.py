@@ -19,6 +19,10 @@ WA_NUM = "6287730000373"
 WA = f"https://wa.me/{WA_NUM}"
 IG = "https://www.instagram.com/tourandtravelguidecirebon"
 IG_HANDLE = "@tourandtravelguidecirebon"
+# Aplikasi pemesanan open trip (form data diri, denah kursi, DP, unggah
+# bukti pembayaran, kirim ke WhatsApp). Disematkan di halaman /open-trip/.
+OPEN_TRIP_FORM_URL = ("https://muse.ai/s/aplikasi-pemesanan-open-trip-"
+                      "xwxp6xlxgfxzoxlpa/iILu6FuCxhLVN2lgL7WfIsqkQOJ8hFJ9jsG2r-hA-Ys")
 
 
 def wa_msg(paket=""):
@@ -39,6 +43,7 @@ def wa_msg(paket=""):
 NAV = [
     ("Beranda", "/"),
     ("Layanan & Tarif", "/layanan/"),
+    ("Open Trip", "/open-trip/"),
     ("Destinasi", "/destinasi/"),
     ("Rute & Itinerary", "/rute/"),
     ("Galeri", "/galeri/"),
@@ -208,9 +213,14 @@ footer h3{color:#fff}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+/* Sematan form pemesanan open trip */
+.booking-embed{background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+ box-shadow:var(--shadow);overflow:hidden;margin-top:30px}
+.booking-embed iframe{display:block;width:100%;min-height:1500px;border:0}
 @media (max-width:640px){
  section{padding:46px 0}.hero{padding:74px 0 64px}
  nav{order:3;width:100%;margin-left:0}
+ nav a{padding:7px 9px;font-size:14px}
  .timeline::before{left:60px}
  .float-wa{right:12px;bottom:12px;padding:12px 18px}
 }
@@ -605,7 +615,8 @@ def page(path, title, desc, body, hero="", extra_ld=None, og_img="hero-kuningan"
 <a href="/layanan/#private-trip-luar-kota-cirebon">Private Trip Luar Kota Cirebon</a><br>
 <a href="/layanan/#rental-mobil-wisata">Rental Mobil Wisata</a></p></div>
 <div><h3>Jelajahi</h3>
-<p><a href="/destinasi/">Destinasi Wisata</a><br>
+<p><a href="/open-trip/">Open Trip Jelajah Majalengka</a><br>
+<a href="/destinasi/">Destinasi Wisata</a><br>
 <a href="/rute/">Rute &amp; Itinerary</a><br>
 <a href="/galeri/">Galeri</a><br>
 <a href="/cara-booking/">Cara Booking</a><br>
@@ -954,6 +965,148 @@ jenis kendaraan, dan ketentuan tambahan dikonfirmasi admin saat booking agar ses
         hero=page_hero("Layanan & Tarif Moegi Trip",
                        "Paket wisata Cirebon, Kuningan, dan Majalengka dengan tarif jelas per perjalanan. Pilih paket, lalu booking lewat WhatsApp.",
                        "Layanan & Tarif")))
+
+
+def build_open_trip():
+    itinerary = [
+        ("08.00", "Terasering Panyaweuyan",
+         "Menikmati hamparan terasering hijau khas Majalengka di pagi hari."),
+        ("09.30", "Curug Ibun Pelangi",
+         "Bermain air dan berfoto di air terjun Curug Ibun Pelangi."),
+        ("12.15", "Makan Siang Nasi Liwet di Sinapeul",
+         "Istirahat dan makan siang nasi liwet bersama rombongan."),
+        ("14.30", "Situ Cipanten",
+         "Bersantai dan berfoto di danau Situ Cipanten yang jernih."),
+        ("16.30", "Pulang ke Bandung",
+         "Perjalanan kembali ke Bandung, perkiraan tiba pukul 19.30–20.30."),
+    ]
+    timeline = "".join(
+        f'<li><span class="t">{t}</span><span class="dot"></span>'
+        f'<span class="what"><strong>{w}</strong>{d}</span></li>'
+        for t, w, d in itinerary
+    )
+    termasuk = [
+        "Transportasi + sopir",
+        "BBM, tol, dan parkir",
+        "Tiket wisata",
+        "Makan siang nasi liwet di Sinapeul",
+        "Free jasa foto kamera DSLR",
+        "Free air mineral",
+    ]
+    meeting = [
+        "McDonald's Cibiru",
+        "Sekitar Pintu Tol Pasteur",
+        "Sekitar Pintu Tol Buah Batu",
+        "Jatinangor (Unpad)",
+        "Alun-Alun Tanjungsari",
+    ]
+    tick = lambda items: "".join(f"<li>{i}</li>" for i in items)
+    body = f"""
+<section><div class="wrap">
+<div class="center reveal"><span class="eyebrow">Open Trip</span>
+<h2>Open Trip Jelajah Majalengka dari Bandung</h2>
+<p class="lead">One day trip berangkat dari Bandung menjelajahi Terasering
+Panyaweuyan, Curug Ibun Pelangi, makan siang nasi liwet di Sinapeul, dan
+Situ Cipanten. Kuota hanya 6 orang, jadi kursi cepat habis.</p></div>
+<dl class="spec reveal">
+<div><dt>Harga</dt><dd>Rp330.000/orang</dd></div>
+<div><dt>Kuota</dt><dd>6 orang</dd></div>
+<div><dt>Pilihan Tanggal</dt><dd>1, 3, 5, dan 10 Januari 2027</dd></div>
+<div><dt>Berangkat Dari</dt><dd>Bandung (one day trip)</dd></div>
+</dl>
+<p class="center reveal" style="margin-top:26px">
+<a class="btn wa" href="#pesan">Pesan Kursi Sekarang</a></p>
+<div class="grid">
+<article class="card reveal">
+{img_tag("destinasi-terasering-panyaweuyan", "Terasering Panyaweuyan, Majalengka")}{credit("destinasi-terasering-panyaweuyan")}
+<div class="body"><h3>Terasering Panyaweuyan</h3>
+<p>Sawah terasering berundak mengikuti kontur bukit, ikon wisata Majalengka.</p></div></article>
+<article class="card reveal">
+{img_tag("destinasi-situ-cipanten", "Situ Cipanten, Majalengka")}{credit("destinasi-situ-cipanten")}
+<div class="body"><h3>Situ Cipanten</h3>
+<p>Danau jernih dikelilingi pepohonan, penutup santai sebelum pulang ke Bandung.</p></div></article>
+</div>
+</div></section>
+
+<section class="alt"><div class="wrap" style="max-width:860px">
+<div class="center reveal"><span class="eyebrow">Itinerary</span>
+<h2>Rundown Sehari Jelajah Majalengka</h2></div>
+<article class="itin reveal" style="margin-top:30px">
+<ul class="timeline">{timeline}</ul>
+</article>
+</div></section>
+
+<section><div class="wrap">
+<div class="grid" style="margin-top:0">
+<article class="card reveal"><div class="body">
+<h3>Sudah Termasuk</h3>
+<ul class="tick">{tick(termasuk)}</ul>
+</div></article>
+<article class="card reveal"><div class="body">
+<h3>Titik Kumpul di Bandung</h3>
+<ul class="tick">{tick(meeting)}</ul>
+<p class="note">Pilih titik kumpul terdekat saat mengisi form pemesanan.</p>
+</div></article>
+<article class="card reveal"><div class="body">
+<h3>Pilih Kursi &amp; Pembayaran DP</h3>
+<ul class="tick">
+<li>Pilih sendiri kursi Anda pada denah mobil di form pemesanan; kursi yang sudah terbooking tidak bisa dipilih.</li>
+<li>Kursi 1 di depan, di samping sopir, ada tambahan biaya Rp25.000.</li>
+<li>Pembayaran DP 20% dari total ke rekening BCA; detail rekening tampil di form pemesanan.</li>
+<li>Unggah screenshot bukti pembayaran DP (JPG) di form, lalu data pemesanan terkirim ke WhatsApp Moegi Trip.</li>
+</ul>
+</div></article>
+</div>
+</div></section>
+
+<section class="alt" id="pesan"><div class="wrap" style="max-width:860px">
+<div class="center reveal"><span class="eyebrow">Pemesanan</span>
+<h2>Pesan Kursi Open Trip</h2>
+<p class="lead">Isi data diri, pilih tanggal, titik kumpul, dan kursi pada
+denah, bayar DP 20%, unggah bukti pembayarannya, lalu kirim. Data Anda
+langsung masuk ke WhatsApp Moegi Trip 0877-3000-0373.</p></div>
+<div class="booking-embed reveal">
+<iframe src="{OPEN_TRIP_FORM_URL}" title="Form pemesanan Open Trip Jelajah Majalengka Moegi Trip"
+ loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div>
+<p class="center" style="margin-top:24px">
+<a class="btn wa" href="{OPEN_TRIP_FORM_URL}" target="_blank" rel="noopener">Buka Form Pemesanan</a></p>
+<p class="center note">Bila form di atas tidak tampil di perangkat Anda,
+ketuk tombol <strong>Buka Form Pemesanan</strong> untuk membukanya di tab baru.</p>
+</div></section>
+{cta_band()}
+"""
+    ld = {
+        "@context": "https://schema.org", "@type": "TouristTrip",
+        "name": "Open Trip Jelajah Majalengka dari Bandung",
+        "description": ("One day trip dari Bandung ke Terasering Panyaweuyan, "
+                        "Curug Ibun Pelangi, makan siang nasi liwet Sinapeul, "
+                        "dan Situ Cipanten. Kuota 6 orang."),
+        "touristType": "Wisata alam",
+        "itinerary": {
+            "@type": "ItemList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": i + 1, "name": w}
+                for i, (_, w, _) in enumerate(itinerary)
+            ],
+        },
+        "offers": {
+            "@type": "Offer", "price": "330000", "priceCurrency": "IDR",
+            "availability": "https://schema.org/InStock",
+            "url": SITE + "/open-trip/",
+        },
+        "provider": {"@type": "TravelAgency", "name": "Moegi Trip",
+                     "url": SITE + "/", "telephone": "+6287730000373"},
+    }
+    URLS.append(page(
+        "/open-trip/",
+        "Open Trip Jelajah Majalengka dari Bandung — Rp330.000/Orang | Moegi Trip",
+        "Open trip Majalengka one day trip dari Bandung: Terasering Panyaweuyan, Curug Ibun Pelangi, nasi liwet Sinapeul, Situ Cipanten. Rp330.000/orang, kuota 6, tanggal 1, 3, 5, 10 Januari 2027. Pilih kursi dan pesan online, DP 20%.",
+        body,
+        hero=page_hero("Open Trip Jelajah Majalengka",
+                       "One day trip dari Bandung, Rp330.000/orang, kuota hanya 6 orang. Pilih kursi Anda dan pesan langsung di halaman ini.",
+                       "Open Trip"),
+        extra_ld=[ld], og_img="destinasi-terasering-panyaweuyan"))
 
 
 def build_destinasi():
@@ -1390,6 +1543,7 @@ def build_assets():
 def main():
     build_home()
     build_layanan()
+    build_open_trip()
     build_destinasi()
     build_rute()
     build_galeri()
